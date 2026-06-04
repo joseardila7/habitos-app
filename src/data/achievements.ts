@@ -1,0 +1,156 @@
+import { AchievementDef, AchievementContext } from '@/types/achievement';
+
+export const ACHIEVEMENTS: AchievementDef[] = [
+  {
+    id: 'first-habit',
+    name: 'Primer paso',
+    description: 'Completa tu primer hábito',
+    icon: '🌱',
+    rarity: 'común',
+    xpReward: 50,
+    check: (ctx) => ctx.totalCompletions >= 1,
+    progress: (ctx) => ({ current: Math.min(ctx.totalCompletions, 1), target: 1 }),
+  },
+  {
+    id: 'complete-5',
+    name: 'Constante',
+    description: 'Completa 5 hábitos en total',
+    icon: '📋',
+    rarity: 'común',
+    xpReward: 100,
+    check: (ctx) => ctx.totalCompletions >= 5,
+    progress: (ctx) => ({ current: Math.min(ctx.totalCompletions, 5), target: 5 }),
+  },
+  {
+    id: 'complete-25',
+    name: 'Dedicado',
+    description: 'Completa 25 hábitos en total',
+    icon: '📦',
+    rarity: 'raro',
+    xpReward: 200,
+    check: (ctx) => ctx.totalCompletions >= 25,
+    progress: (ctx) => ({ current: Math.min(ctx.totalCompletions, 25), target: 25 }),
+  },
+  {
+    id: 'complete-100',
+    name: 'Imparable',
+    description: 'Completa 100 hábitos en total',
+    icon: '💎',
+    rarity: 'épico',
+    xpReward: 500,
+    check: (ctx) => ctx.totalCompletions >= 100,
+    progress: (ctx) => ({ current: Math.min(ctx.totalCompletions, 100), target: 100 }),
+  },
+  {
+    id: 'streak-3',
+    name: 'Racha inicial',
+    description: 'Consigue una racha de 3 días',
+    icon: '🔥',
+    rarity: 'común',
+    xpReward: 50,
+    check: (ctx) => ctx.habits.some((h) => h.streak >= 3),
+    progress: (ctx) => {
+      const max = Math.max(...ctx.habits.map((h) => h.streak), 0);
+      return { current: Math.min(max, 3), target: 3 };
+    },
+  },
+  {
+    id: 'streak-7',
+    name: 'Racha semanal',
+    description: 'Consigue una racha de 7 días',
+    icon: '⚡',
+    rarity: 'raro',
+    xpReward: 100,
+    check: (ctx) => ctx.habits.some((h) => h.streak >= 7),
+    progress: (ctx) => {
+      const max = Math.max(...ctx.habits.map((h) => h.streak), 0);
+      return { current: Math.min(max, 7), target: 7 };
+    },
+  },
+  {
+    id: 'streak-30',
+    name: 'Racha mensual',
+    description: 'Consigue una racha de 30 días',
+    icon: '🌋',
+    rarity: 'épico',
+    xpReward: 500,
+    check: (ctx) => ctx.habits.some((h) => h.streak >= 30),
+    progress: (ctx) => {
+      const max = Math.max(...ctx.habits.map((h) => h.streak), 0);
+      return { current: Math.min(max, 30), target: 30 };
+    },
+  },
+  {
+    id: 'streak-100',
+    name: 'Leyenda viviente',
+    description: 'Consigue una racha de 100 días',
+    icon: '👑',
+    rarity: 'legendario',
+    xpReward: 1000,
+    check: (ctx) => ctx.habits.some((h) => h.streak >= 100),
+    progress: (ctx) => {
+      const max = Math.max(...ctx.habits.map((h) => h.streak), 0);
+      return { current: Math.min(max, 100), target: 100 };
+    },
+  },
+  {
+    id: 'level-5',
+    name: 'Aprendiz',
+    description: 'Alcanza el nivel 5',
+    icon: '⭐',
+    rarity: 'común',
+    xpReward: 100,
+    check: (ctx) => ctx.level >= 5,
+    progress: (ctx) => ({ current: Math.min(ctx.level, 5), target: 5 }),
+  },
+  {
+    id: 'level-10',
+    name: 'Experimentado',
+    description: 'Alcanza el nivel 10',
+    icon: '🌟',
+    rarity: 'raro',
+    xpReward: 200,
+    check: (ctx) => ctx.level >= 10,
+    progress: (ctx) => ({ current: Math.min(ctx.level, 10), target: 10 }),
+  },
+  {
+    id: 'level-20',
+    name: 'Maestro',
+    description: 'Alcanza el nivel 20',
+    icon: '🏆',
+    rarity: 'épico',
+    xpReward: 500,
+    check: (ctx) => ctx.level >= 20,
+    progress: (ctx) => ({ current: Math.min(ctx.level, 20), target: 20 }),
+  },
+  {
+    id: 'first-perfect-day',
+    name: 'Día perfecto',
+    description: 'Completa todos tus hábitos en un día',
+    icon: '💯',
+    rarity: 'común',
+    xpReward: 50,
+    check: (ctx) => ctx.perfectDayCount >= 1,
+    progress: (ctx) => ({ current: Math.min(ctx.perfectDayCount, 1), target: 1 }),
+  },
+  {
+    id: 'perfect-10',
+    name: 'Consistencia',
+    description: 'Consigue 10 días perfectos',
+    icon: '✨',
+    rarity: 'raro',
+    xpReward: 200,
+    check: (ctx) => ctx.perfectDayCount >= 10,
+    progress: (ctx) => ({ current: Math.min(ctx.perfectDayCount, 10), target: 10 }),
+  },
+  {
+    id: 'perfect-50',
+    name: 'Excelencia',
+    description: 'Consigue 50 días perfectos',
+    icon: '💫',
+    rarity: 'épico',
+    xpReward: 500,
+    check: (ctx) => ctx.perfectDayCount >= 50,
+    progress: (ctx) => ({ current: Math.min(ctx.perfectDayCount, 50), target: 50 }),
+  },
+];
